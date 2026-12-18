@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/vikunja-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/vikunja-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/vikunja-steps) · [GitHub](https://github.com/webship/vikunja-steps) · [Issues](https://github.com/webship/vikunja-steps/issues) · [Releases](https://github.com/webship/vikunja-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/vikunja-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Vikunja, the open-source to-do and project management app, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a project's tasks go through:
@@ -134,6 +138,16 @@ npx cucumber-js tests/features/tasks.feature     # one feature
 CUCUMBER_TAGS=@board npx cucumber-js             # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/vikunja-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-vikunja`](https://webship.co/docs/webship-workspace/1.0.x/plugins/vikunja) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-vikunja#install).
+
 ## Steps
 
 ### Projects
@@ -217,6 +231,19 @@ own step only.
   `VIKUNJA_RATELIMIT_NOAUTHLIMIT`), its rate limit on or off. A suite logs in more often than a person, so the test
   site allows 100, a setting for a test site only. The pack puts each account's session back after its first login,
   and the managing account logs in once a run.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Vikunja (the build makes them with its own tools).
+
+| User | Role in Vikunja | What they can do |
+| --- | --- | --- |
+| `owner` | project owner | Everything of the project, sharing |
+| `member` | shared Read & Write | Edits tasks |
+| `reader` | shared Read only | Reads only |
+| `stranger` | (not shared) | Refused the project |
+
+Roles as Vikunja documents them: https://vikunja.io/help/permissions
 
 ## Test users
 
